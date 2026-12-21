@@ -1,0 +1,630 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f5f3ef;
+    color: #192139;
+    min-height: 100vh;
+    display: flex;
+}
+
+.sidebar {
+    width: 260px;
+    min-height: 100vh;
+    background: #111a32;
+    color: white;
+    padding: 35px 22px;
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar h1 {
+    font-family: Georgia, serif;
+    color: #dfc28d;
+    font-size: 27px;
+    text-align: center;
+}
+
+.marca {
+    text-align: center;
+    letter-spacing: 5px;
+    font-size: 12px;
+    color: #dfc28d;
+    margin-top: 10px;
+    margin-bottom: 45px;
+}
+
+nav {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+nav button {
+    background: transparent;
+    color: #e4e6ec;
+    border: none;
+    text-align: left;
+    padding: 15px;
+    font-size: 15px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+nav button:hover {
+    background: #29344e;
+    color: #dfc28d;
+}
+
+.pie {
+    margin-top: auto;
+    padding-top: 35px;
+    font-size: 12px;
+    color: #b9bdc8;
+    line-height: 1.6;
+}
+
+.contenido {
+    flex: 1;
+    padding: 35px;
+    min-width: 0;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 35px;
+}
+
+header h2 {
+    font-size: 28px;
+}
+
+header p {
+    color: #777;
+    margin-top: 7px;
+}
+
+.usuario {
+    background: white;
+    padding: 12px 20px;
+    border-radius: 8px;
+    border: 1px solid #dedbd5;
+}
+
+.bienvenida {
+    background: #19243d;
+    color: white;
+    padding: 40px;
+    border-radius: 15px;
+    margin-bottom: 30px;
+}
+
+.bienvenida h2 {
+    font-family: Georgia, serif;
+    color: #dfc28d;
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+.bienvenida p {
+    line-height: 1.7;
+    color: #e0e2e8;
+}
+
+.indicadores {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 20px;
+}
+
+.indicadores article {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    border-top: 4px solid #c5a46d;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.indicadores p {
+    font-size: 14px;
+    color: #777;
+}
+
+.indicadores h2 {
+    font-size: 35px;
+    margin-top: 15px;
+}
+
+@media (max-width: 700px) {
+    body {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        min-height: auto;
+    }
+
+    .contenido {
+        padding: 20px;
+    }
+
+    header {
+        flex-wrap: wrap;
+    }
+}
+
+
+/* FORMULARIO DE COTIZACIONES */
+
+.formulario {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.formulario h2 {
+    color: #19243d;
+    font-size: 21px;
+    margin-top: 20px;
+    margin-bottom: 15px;
+}
+
+.formulario p {
+    color: #666;
+    line-height: 1.7;
+    margin-bottom: 15px;
+}
+
+.campos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.formulario label {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #19243d;
+}
+
+.formulario input,
+.formulario select,
+.formulario textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #dcd8d0;
+    border-radius: 7px;
+    font-family: inherit;
+    font-size: 14px;
+    background: #fcfbf9;
+    color: #19243d;
+}
+
+.formulario input:focus,
+.formulario select:focus,
+.formulario textarea:focus {
+    outline: 2px solid #c5a46d;
+    border-color: #c5a46d;
+}
+
+.formulario textarea {
+    resize: vertical;
+}
+
+/* RESUMEN DE CÁLCULOS */
+
+.resumen {
+    background: #f5f3ef;
+    border: 1px solid #e3dbcd;
+    border-radius: 12px;
+    padding: 25px;
+    margin: 25px 0;
+}
+
+.resumen h2 {
+    margin-top: 0;
+}
+
+.resumen p {
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 1px solid #e3dbcd;
+    padding: 10px 0;
+    color: #19243d;
+}
+
+#precioVenta {
+    color: #19243d;
+    font-size: 25px;
+}
+
+.btn-principal {
+    background: #19243d;
+    color: #dfc28d;
+    padding: 15px 25px;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-principal:hover {
+    background: #30405e;
+}
+
+/* ALERTAS Y VALIDACIONES */
+
+.alerta {
+    background: #fff1dc;
+    color: #945b13;
+    padding: 14px;
+    border-radius: 7px;
+    margin-top: 15px;
+}
+
+.correcto {
+    background: #e6f3eb;
+    color: #286344;
+    padding: 14px;
+    border-radius: 7px;
+    margin-top: 15px;
+}
+
+/* REGISTROS DE COTIZACIONES */
+
+.tarjeta-cotizacion {
+    background: #fcfbf9;
+    border: 1px solid #e3dbcd;
+    border-left: 4px solid #c5a46d;
+    border-radius: 10px;
+    padding: 20px;
+    margin: 15px 0;
+}
+
+.tarjeta-cotizacion h3 {
+    color: #19243d;
+    margin-bottom: 12px;
+}
+
+.tarjeta-cotizacion p {
+    margin-bottom: 5px;
+}
+
+@media (max-width: 700px) {
+    .campos {
+        grid-template-columns: 1fr;
+    }
+
+    .formulario {
+        padding: 18px;
+    }
+}
+
+
+/* Acciones del módulo de cotizaciones */
+
+.acciones-cotizacion {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.acciones-cotizacion button {
+    margin: 0;
+    padding: 12px 18px;
+    cursor: pointer;
+}
+
+.tarjeta-cotizacion {
+    margin-bottom: 20px;
+}
+
+#cantidadResultados {
+    margin: 18px 0;
+    color: #666;
+}
+
+@media (max-width: 600px) {
+    .acciones-cotizacion {
+        flex-direction: column;
+    }
+
+    .acciones-cotizacion button {
+        width: 100%;
+    }
+}
+
+
+/* =====================================
+   MÓDULO DE APROBACIONES
+   ===================================== */
+
+.btn-aceptar,
+.btn-renegociar,
+.btn-rechazar {
+    border: none;
+    border-radius: 7px;
+    padding: 12px 18px;
+    font-weight: bold;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.btn-aceptar {
+    background: #276749;
+    color: white;
+}
+
+.btn-renegociar {
+    background: #f4dfb5;
+    color: #805515;
+}
+
+.btn-rechazar {
+    background: #a63232;
+    color: white;
+}
+
+.btn-aceptar:hover,
+.btn-renegociar:hover,
+.btn-rechazar:hover {
+    opacity: 0.85;
+}
+
+.nota-rol {
+    background: #edf0f5;
+    color: #17233d;
+    padding: 14px;
+    border-radius: 7px;
+    margin: 15px 0;
+}
+
+.confirmacion-decision {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.confirmacion-decision input {
+    width: auto;
+}
+
+.tarjeta-cotizacion .resumen {
+    margin: 18px 0;
+}
+
+#formRenegociacion .alerta {
+    margin: 15px 0;
+    padding: 15px;
+}
+
+
+/* ==========================================
+   MÓDULO DE ANTICIPOS
+   ========================================== */
+
+.titulo-anticipos {
+    margin-top: 35px;
+    margin-bottom: 18px;
+    padding-top: 20px;
+    border-top: 1px solid #ddd;
+}
+
+.anticipo-neutral,
+.anticipo-correcto,
+.anticipo-error {
+    padding: 15px;
+    border-radius: 7px;
+    margin: 18px 0;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.anticipo-neutral {
+    background: #edf0f5;
+    color: #17233d;
+}
+
+.anticipo-correcto {
+    background: #e3f2e9;
+    color: #276749;
+    border-left: 4px solid #276749;
+}
+
+.anticipo-error {
+    background: #fce5e5;
+    color: #a63232;
+    border-left: 4px solid #a63232;
+}
+
+#formAnticipo .resumen {
+    margin: 20px 0;
+}
+
+#formAnticipo h3 {
+    margin-top: 25px;
+    margin-bottom: 15px;
+}
+
+#formAnticipo select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    background: #faf9f6;
+    font-family: inherit;
+}
+
+#formAnticipo .confirmacion-decision {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 10px;
+}
+
+#formAnticipo .confirmacion-decision input {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    margin: 0;
+}
+
+#listaAnticipos .tarjeta-cotizacion,
+#listaPagados .tarjeta-cotizacion {
+    margin-top: 18px;
+    margin-bottom: 20px;
+}
+
+/* ==========================================
+   MÓDULO DE HISTORIAL Y TRAZABILIDAD
+   ========================================== */
+
+.historial-evento {
+    border-left: 4px solid #c4a46b;
+    margin-bottom: 18px;
+    padding: 22px;
+}
+
+.historial-evento small {
+    color: #777;
+    font-size: 13px;
+}
+
+.historial-evento h3 {
+    color: #17233d;
+    margin-top: 12px;
+    margin-bottom: 12px;
+}
+
+.historial-evento p {
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.historial-version {
+    background: #f5f3ee;
+    border: 1px solid #e2ddd3;
+    border-radius: 8px;
+    padding: 18px;
+    margin-top: 15px;
+    margin-bottom: 15px;
+}
+
+.historial-version strong {
+    color: #17233d;
+}
+
+.historial-version p {
+    margin-top: 10px;
+    line-height: 1.6;
+}
+
+
+/* INICIO DE SESIÓN */
+
+[hidden] {
+    display: none !important;
+}
+
+#panelAcceso {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #111a32;
+    padding: 25px;
+}
+
+.tarjetaAcceso {
+    background: white;
+    width: 100%;
+    max-width: 440px;
+    padding: 45px;
+    border-radius: 18px;
+    box-shadow: 0 15px 40px #0003;
+}
+
+.tarjetaAcceso h1 {
+    font-family: Georgia, serif;
+    color: #b9985c;
+    text-align: center;
+    font-size: 34px;
+}
+
+.marcaAcceso {
+    text-align: center;
+    letter-spacing: 5px;
+    margin: 8px 0 35px;
+    color: #b9985c;
+}
+
+.tarjetaAcceso h2 {
+    margin-bottom: 12px;
+    color: #111a32;
+}
+
+.tarjetaAcceso form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.tarjetaAcceso input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #ccc;
+    border-radius: 7px;
+}
+
+#botonAcceso,
+#cerrarSesion {
+    background: #111a32;
+    color: white;
+    border: none;
+    padding: 13px;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+#botonAcceso:hover {
+    background: #b9985c;
+}
+
+#botonAcceso:disabled {
+    opacity: 0.5;
+    cursor: wait;
+}
+
+#mensajeAcceso {
+    color: #b42318;
+    text-align: center;
+    font-size: 14px;
+}
+
+.sesionUsuario {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
